@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect x="0" y="0" width="29" height="29" rx="7" fill="#e0193a"/>
+  <rect x="3" y="3" width="29" height="29" rx="7" fill="#2563eb"/>
+  <rect x="3" y="3" width="26" height="26" rx="7" fill="#4158d0"/>
+  <text x="14.5" y="19" text-anchor="middle" font-family="Funnel Display, system-ui, -apple-system, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.3" fill="#000" opacity="0.55">SV</text>
+  <text x="18" y="22" text-anchor="middle" font-family="Funnel Display, system-ui, -apple-system, sans-serif" font-weight="800" font-size="13" letter-spacing="-0.5" fill="white">ET</text>
+</svg>
