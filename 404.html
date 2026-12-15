@@ -31,7 +31,7 @@
     }
   }
   * { box-sizing: border-box; }
-  html { font-size: 18px; }
+  html { font-size: 18px; overflow-x: hidden; }
   body {
     margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
     font-family: var(--font-sans); color: var(--fg); background: var(--bg);
@@ -95,16 +95,6 @@
   .card .title { display: flex; gap: .5rem; align-items: flex-start; font-size: 1rem; line-height: 1.35; }
   .card .title span { flex-shrink: 0; margin-top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; }
   .card .sub { margin-top: .4rem; font-size: .75rem; color: var(--fg-muted); line-height: 1.6; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; margin-top: .75rem;
-    padding: .6rem 1rem; border-radius: .75rem; border: 1.5px solid var(--rule); box-shadow: 3px 3px 0 var(--rule);
-    background: var(--accent); color: #fff; font: 700 .8rem var(--font-sans); cursor: pointer;
-    transition: transform .12s ease, box-shadow .12s ease;
-  }
-  .btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--rule); }
-  .btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--rule); }
-  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
   .thanks { display: flex; align-items: center; gap: .5rem; font-size: .75rem; color: var(--fg-subtle); }
 
   .mascot { display: flex; flex-direction: column; align-items: center; animation: bounce 2.2s ease-in-out infinite; }
@@ -130,7 +120,7 @@
 
   @media (max-width: 767px) {
     header, main, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .grid { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; text-align: center; }
     .muted, .card { margin-left: auto; margin-right: auto; }
     .card { text-align: left; }
     .thanks { justify-content: center; }
@@ -164,24 +154,20 @@
   <main>
     <div class="grid">
       <section class="copy" role="status">
-        <span class="tag"><span class="dot"></span>Server Maintenance</span>
+        <span class="tag" style="background:var(--accent-red)"><span class="dot"></span>Gangguan Server</span>
 
-        <h1 class="display">Kami <span class="scribble">rehat</span> dulu.</h1>
+        <h1 class="display">Server kami sedang <span class="scribble">bermasalah</span>.</h1>
 
-        <p class="muted">Server kami sedang mengalami gangguan dan lagi kami perbaiki. Web ini istirahat sebentar, nanti kita buka lagi ya.</p>
+        <p class="muted">Infrastruktur server yang kami gunakan sedang mengalami gangguan di luar kendali kami. Saat ini server dalam masa perbaikan, dan layanan akan segera pulih.</p>
 
         <div class="card">
           <p class="title display">
             <span aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" width="12" height="12"><path d="M12 7v6m0 4h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
             </span>
-            Sementara waktu, Entra Timesheet belum bisa diakses.
+            Entra Timesheet sementara belum bisa diakses.
           </p>
-          <p class="sub">Untuk absen (clock in/out) dan logbook, sementara langsung di Timesheet SV dulu ya. Coba muat ulang halaman ini beberapa saat lagi.</p>
-          <button class="btn" type="button" onclick="location.reload()">
-            Coba muat ulang
-            <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          <p class="sub">Kamu tidak perlu melakukan apa-apa. Begitu server pulih, Entra Timesheet akan kembali normal dengan sendirinya. Untuk absen (clock in/out) dan logbook, sementara langsung di Timesheet SV dulu ya.</p>
         </div>
 
         <p class="thanks">
@@ -193,8 +179,8 @@
       <section style="display:flex;justify-content:center;animation:fade-up .5s cubic-bezier(.16,1,.3,1) 80ms backwards">
         <div class="mascot">
           <div class="bubble">
-            <p style="font-weight:700;color:var(--accent)">Rehat bentar ya!</p>
-            <p style="font-size:.75rem;color:var(--fg-muted)">Server lagi dibenerin</p>
+            <p style="font-weight:700;color:var(--accent)">Sabar sebentar ya!</p>
+            <p style="font-size:.75rem;color:var(--fg-muted)">Segera pulih kok</p>
           </div>
           <img src="/mascot/maintenance-brave.webp" alt="">
         </div>
